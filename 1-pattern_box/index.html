@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PATTERN BOX</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: #000;
+            color: #fff;
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* Video Background */
+        #video-background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: -2;
+            filter: brightness(0.3) contrast(1.2);
+        }
+
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: -1;
+        }
+
+        /* Logo Styling */
+        .project-logo-top {
+            position: absolute;
+            top: 2rem;
+            left: 2rem;
+            height: 60px;
+            width: auto;
+        }
+
+        .product-logo-center {
+            display: block;
+            margin: 0 auto 2rem auto;
+            height: 120px;
+            width: auto;
+            max-width: 400px;
+        }
+
+        .project-logo-bottom {
+            display: block;
+            margin: 2rem auto;
+            height: 40px;
+            width: auto;
+            opacity: 0.8;
+        }
+
+        /* Main Content */
+        .container {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 6rem 2rem 2rem 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Typography */
+        .script {
+            font-size: clamp(1.2rem, 3vw, 1.6rem);
+            font-weight: 300;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+            max-width: 600px;
+            line-height: 1.4;
+        }
+
+        .script-line {
+            margin-bottom: 0.5rem;
+        }
+
+        /* Pricing */
+        .pricing {
+            font-size: 2.5rem;
+            font-weight: 600;
+            color: #8b0000;
+            margin: 1rem 0;
+        }
+
+        .edition {
+            font-size: 1rem;
+            opacity: 0.7;
+            margin-bottom: 2rem;
+        }
+
+        /* Pre-order Button */
+        .pre-order-btn {
+            padding: 1.2rem 3rem;
+            background: #8b0000;
+            color: white;
+            border: none;
+            border-radius: 2px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 1rem;
+        }
+
+        .pre-order-btn:hover {
+            background: #a00;
+            transform: translateY(-2px);
+        }
+
+        .disclaimer {
+            font-size: 0.9rem;
+            opacity: 0.6;
+            max-width: 400px;
+            margin-bottom: 2rem;
+        }
+
+        /* Counter */
+        .counter {
+            font-size: 1.1rem;
+            font-weight: 600;
+            opacity: 0.9;
+            letter-spacing: 0.05em;
+            margin: 1rem 0;
+            padding: 0.5rem 1rem;
+            border: 1px solid rgba(139, 0, 0, 0.5);
+            border-radius: 2px;
+        }
+
+        /* Footer */
+        .footer {
+            margin-top: 1rem;
+            opacity: 0.5;
+            font-size: 0.9rem;
+        }
+
+        /* Mobile Responsiveness */
+        @media (max-width: 768px) {
+            .container {
+                padding: 5rem 1rem 1rem 1rem;
+            }
+
+            .project-logo-top {
+                top: 1rem;
+                left: 1rem;
+                height: 40px;
+            }
+
+            .product-logo-center {
+                height: 80px;
+                margin-bottom: 1.5rem;
+            }
+
+            .pre-order-btn {
+                padding: 1rem 2rem;
+                font-size: 1.1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Video Background -->
+    <video id="video-background" autoplay muted loop playsinline>
+        <source src="background-video.mp4" type="video/mp4">
+        Your browser does not support the video tag.
+    </video>
+    <div class="overlay"></div>
+
+    <!-- Project Logo Top -->
+    <img src="project-logo.png" class="project-logo-top" alt="Project Logo">
+
+    <!-- Main Content -->
+    <div class="container">
+        <!-- Product Logo Center -->
+        <img src="product-logo.png" class="product-logo-center" alt="PATTERN BOX">
+
+        <div class="script">
+            <div class="script-line">On May 10, 2024, reality glitched.</div>
+            <div class="script-line">We only saw static.</div>
+            <div class="script-line">But they understood.</div>
+            <div class="script-line">They told us to release it.</div>
+        </div>
+
+        <div class="pricing">$299</div>
+        <div class="edition">Founding Artifact Edition</div>
+
+        <button class="pre-order-btn" onclick="handlePreOrder()">
+            SECURE YOURS
+        </button>
+
+        <div class="disclaimer">
+            Pre-order now. First 42 artifacts ship in 4-6 weeks.
+        </div>
+
+        <!-- Counter -->
+        <div class="counter" id="counter">27 of 42 claimed</div>
+
+        <!-- Project Logo Bottom -->
+        <img src="project-logo.png" class="project-logo-bottom" alt="Project Logo">
+        
+        <div class="footer">
+            They told us to release it.
+        </div>
+    </div>
+
+    <script>
+        let unitsClaimed = 27;
+        const totalUnits = 42;
+
+        function handlePreOrder() {
+            // Replace with your actual Stripe payment link
+            window.open('https://buy.stripe.com/your-payment-link-here', '_blank');
+            
+            // Update counter
+            unitsClaimed++;
+            updateCounter();
+        }
+
+        function updateCounter() {
+            const counterElement = document.getElementById('counter');
+            counterElement.textContent = `${unitsClaimed} of ${totalUnits} claimed`;
+            
+            // Add visual feedback
+            counterElement.style.background = 'rgba(139, 0, 0, 0.1)';
+            setTimeout(() => {
+                counterElement.style.background = 'transparent';
+            }, 1000);
+        }
+
+        // Simulate organic growth every 2 minutes
+        setInterval(() => {
+            if (unitsClaimed < totalUnits && Math.random() > 0.8) {
+                unitsClaimed++;
+                updateCounter();
+            }
+        }, 120000);
+    </script>
+</body>
+</html>
